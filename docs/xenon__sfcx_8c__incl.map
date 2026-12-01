@@ -1,13 +1,14 @@
 <map id="libxenon/drivers/xenon_nand/xenon_sfcx.c" name="libxenon/drivers/xenon_nand/xenon_sfcx.c">
-<area shape="rect" id="node1" title=" " alt="" coords="202,5,353,45"/>
-<area shape="rect" id="node2" href="$xetypes_8h.html" title=" " alt="" coords="289,167,365,192"/>
-<area shape="rect" id="node5" href="$stdio_8h.html" title=" " alt="" coords="30,93,90,119"/>
-<area shape="rect" id="node6" title=" " alt="" coords="114,93,177,119"/>
-<area shape="rect" id="node7" title=" " alt="" coords="202,93,268,119"/>
-<area shape="rect" id="node8" title=" " alt="" coords="293,93,350,119"/>
-<area shape="rect" id="node9" href="$time_8h.html" title=" " alt="" coords="374,93,461,119"/>
-<area shape="rect" id="node10" href="$xb360_8h.html" title=" " alt="" coords="486,93,590,119"/>
-<area shape="rect" id="node11" href="$xenon__sfcx_8h.html" title=" " alt="" coords="614,93,712,119"/>
-<area shape="rect" id="node3" title=" " alt="" coords="243,240,318,265"/>
-<area shape="rect" id="node4" title=" " alt="" coords="342,240,406,265"/>
+<area shape="rect" id="node1" title=" " alt="" coords="270,5,421,45"/>
+<area shape="rect" id="node2" href="$xetypes_8h.html" title=" " alt="" coords="78,167,154,192"/>
+<area shape="rect" id="node5" href="$stdio_8h.html" title=" " alt="" coords="25,93,85,119"/>
+<area shape="rect" id="node6" title=" " alt="" coords="109,93,171,119"/>
+<area shape="rect" id="node7" title=" " alt="" coords="704,167,771,192"/>
+<area shape="rect" id="node8" title=" " alt="" coords="317,93,374,119"/>
+<area shape="rect" id="node9" href="$time_8h.html" title=" " alt="" coords="398,93,485,119"/>
+<area shape="rect" id="node10" href="$xb360_8h.html" title=" " alt="" coords="509,93,613,119"/>
+<area shape="rect" id="node11" href="$xenon__sfcx_8h.html" title=" " alt="" coords="195,93,293,119"/>
+<area shape="rect" id="node12" href="$xenon__emmc_8h.html" title=" " alt="" coords="637,93,747,119"/>
+<area shape="rect" id="node3" title=" " alt="" coords="32,240,107,265"/>
+<area shape="rect" id="node4" title=" " alt="" coords="131,240,195,265"/>
 </map>

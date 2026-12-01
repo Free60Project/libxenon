@@ -99,10 +99,11 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="xenon__sfcx_8h__dep__incl.png" border="0" usemap="#alibxenon_2drivers_2xenon__nand_2xenon__sfcx_8hdep" alt=""/></div>
 <map name="alibxenon_2drivers_2xenon__nand_2xenon__sfcx_8hdep" id="alibxenon_2drivers_2xenon__nand_2xenon__sfcx_8hdep">
-<area shape="rect" title=" " alt="" coords="180,5,331,45"/>
+<area shape="rect" title=" " alt="" coords="267,5,417,45"/>
 <area shape="rect" href="xb360_8c.html" title=" " alt="" coords="5,93,156,133"/>
 <area shape="rect" href="xenon__config_8c.html" title=" " alt="" coords="180,93,331,133"/>
-<area shape="rect" href="xenon__sfcx_8c.html" title=" " alt="" coords="355,93,505,133"/>
+<area shape="rect" href="xenon__emmc_8c.html" title=" " alt="" coords="355,93,505,133"/>
+<area shape="rect" href="xenon__sfcx_8c.html" title=" " alt="" coords="529,93,680,133"/>
 </map>
 </div>
 </div>
@@ -217,12 +218,16 @@ Macros</h2></td></tr>
 <tr class="separator:add46fe6c471b967741414371e056b150"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adc3ac07df9deb83cf90fa16e98e12a4f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="xenon__sfcx_8h.html#adc3ac07df9deb83cf90fa16e98e12a4f">CONFIG_BLOCKS</a>&#160;&#160;&#160;0x04</td></tr>
 <tr class="separator:adc3ac07df9deb83cf90fa16e98e12a4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52e851401d9a827f4494d460c0225cbb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="xenon__sfcx_8h.html#a52e851401d9a827f4494d460c0225cbb">EMMC_NAND_48</a>&#160;&#160;&#160;0x3000000</td></tr>
+<tr class="separator:a52e851401d9a827f4494d460c0225cbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abc181044fe011dc54b367407255178e1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="xenon__sfcx_8h.html#abc181044fe011dc54b367407255178e1">RAW_NAND_64</a>&#160;&#160;&#160;0x4200000</td></tr>
 <tr class="separator:abc181044fe011dc54b367407255178e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a14b71ab36475cd751ad4af55fe4aea5b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="xenon__sfcx_8h.html#a14b71ab36475cd751ad4af55fe4aea5b">SFCX_INITIALIZED</a>&#160;&#160;&#160;1</td></tr>
 <tr class="separator:a14b71ab36475cd751ad4af55fe4aea5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a17d667e38b7bdd0cf70f9d61e62b2b22"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="xenon__sfcx_8h.html#a17d667e38b7bdd0cf70f9d61e62b2b22">SFCX_SUCCESS</a>(<a class="el" href="ehci__defs_8h.html#a088e3e37581e2ecb5079c1d75067923f">status</a>)&#160;&#160;&#160;((<a class="el" href="ehci__defs_8h.html#a088e3e37581e2ecb5079c1d75067923f">status</a>&amp;<a class="el" href="xenon__sfcx_8h.html#ae4a97f0d170bc8dc771aac6c4f38ad1d">STATUS_ERROR</a>)==0)</td></tr>
 <tr class="separator:a17d667e38b7bdd0cf70f9d61e62b2b22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8fde26e83e144713dd69b8cbfd361d0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="xenon__sfcx_8h.html#ae8fde26e83e144713dd69b8cbfd361d0">SFCX_IS_VALID_NAND_HEADER</a>(<a class="el" href="xenos__edid_8h.html#a56acf619bc699e8ba21453eb121d5688">data</a>)&#160;&#160;&#160;((<a class="el" href="xenos__edid_8h.html#a56acf619bc699e8ba21453eb121d5688">data</a>[0]==0xFF||<a class="el" href="xenos__edid_8h.html#a56acf619bc699e8ba21453eb121d5688">data</a>[0]==0x0F)&amp;&amp;(<a class="el" href="xenos__edid_8h.html#a56acf619bc699e8ba21453eb121d5688">data</a>[1]==0x3F||<a class="el" href="xenos__edid_8h.html#a56acf619bc699e8ba21453eb121d5688">data</a>[1]==0x4F))</td></tr>
+<tr class="separator:ae8fde26e83e144713dd69b8cbfd361d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -541,6 +546,22 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a52e851401d9a827f4494d460c0225cbb" name="a52e851401d9a827f4494d460c0225cbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52e851401d9a827f4494d460c0225cbb">&#9670;&#160;</a></span>EMMC_NAND_48</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define EMMC_NAND_48&#160;&#160;&#160;0x3000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8h_source.html#l00076">76</a> of file <a class="el" href="xenon__sfcx_8h_source.html">xenon_sfcx.h</a>.</p>
+
+</div>
+</div>
 <a id="a0ce87a46f2d77bee3eb58c71605111da" name="a0ce87a46f2d77bee3eb58c71605111da"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0ce87a46f2d77bee3eb58c71605111da">&#9670;&#160;</a></span>LOG_PAGE_TO_BUF</h2>
 
@@ -713,7 +734,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8h_source.html#l00076">76</a> of file <a class="el" href="xenon__sfcx_8h_source.html">xenon_sfcx.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8h_source.html#l00077">77</a> of file <a class="el" href="xenon__sfcx_8h_source.html">xenon_sfcx.h</a>.</p>
 
 </div>
 </div>
@@ -825,7 +846,27 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8h_source.html#l00078">78</a> of file <a class="el" href="xenon__sfcx_8h_source.html">xenon_sfcx.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8h_source.html#l00079">79</a> of file <a class="el" href="xenon__sfcx_8h_source.html">xenon_sfcx.h</a>.</p>
+
+</div>
+</div>
+<a id="ae8fde26e83e144713dd69b8cbfd361d0" name="ae8fde26e83e144713dd69b8cbfd361d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8fde26e83e144713dd69b8cbfd361d0">&#9670;&#160;</a></span>SFCX_IS_VALID_NAND_HEADER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SFCX_IS_VALID_NAND_HEADER</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="xenos__edid_8h.html#a56acf619bc699e8ba21453eb121d5688">data</a></td><td>)</td>
+          <td>&#160;&#160;&#160;((<a class="el" href="xenos__edid_8h.html#a56acf619bc699e8ba21453eb121d5688">data</a>[0]==0xFF||<a class="el" href="xenos__edid_8h.html#a56acf619bc699e8ba21453eb121d5688">data</a>[0]==0x0F)&amp;&amp;(<a class="el" href="xenos__edid_8h.html#a56acf619bc699e8ba21453eb121d5688">data</a>[1]==0x3F||<a class="el" href="xenos__edid_8h.html#a56acf619bc699e8ba21453eb121d5688">data</a>[1]==0x4F))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8h_source.html#l00089">89</a> of file <a class="el" href="xenon__sfcx_8h_source.html">xenon_sfcx.h</a>.</p>
 
 </div>
 </div>
@@ -925,7 +966,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8h_source.html#l00083">83</a> of file <a class="el" href="xenon__sfcx_8h_source.html">xenon_sfcx.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8h_source.html#l00084">84</a> of file <a class="el" href="xenon__sfcx_8h_source.html">xenon_sfcx.h</a>.</p>
 
 </div>
 </div>
@@ -1180,7 +1221,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00504">504</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00505">505</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1200,7 +1241,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00377">377</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00378">378</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1220,7 +1261,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00372">372</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00373">373</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1240,7 +1281,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00382">382</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00383">383</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1260,7 +1301,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00211">211</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00212">212</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1280,7 +1321,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00150">150</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00151">151</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1300,7 +1341,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00217">217</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00218">218</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1320,7 +1361,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00254">254</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00255">255</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1340,7 +1381,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00676">676</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00692">692</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1360,7 +1401,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00361">361</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00362">362</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1380,7 +1421,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00332">332</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00333">333</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1400,7 +1441,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00350">350</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00351">351</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1420,7 +1461,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00387">387</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00388">388</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1456,7 +1497,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00121">121</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00122">122</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1510,7 +1551,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00025">25</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00026">26</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1530,7 +1571,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00020">20</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00021">21</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1560,7 +1601,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00235">235</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00236">236</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1590,7 +1631,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00275">275</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00276">276</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1610,7 +1651,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00316">316</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00317">317</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1630,7 +1671,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00300">300</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00301">301</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1660,7 +1701,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00136">136</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00137">137</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1690,7 +1731,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00074">74</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00075">75</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1720,7 +1761,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00015">15</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00016">16</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1740,7 +1781,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00559">559</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00560">560</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1770,7 +1811,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00564">564</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00565">565</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>
@@ -1795,7 +1836,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00010">10</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="xenon__sfcx_8c_source.html#l00011">11</a> of file <a class="el" href="xenon__sfcx_8c_source.html">xenon_sfcx.c</a>.</p>
 
 </div>
 </div>

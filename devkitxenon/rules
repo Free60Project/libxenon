@@ -61,4 +61,4 @@ endef
 export	LIBXENON_INC	:=	$(DEVKITXENON)/usr/include
 export	LIBXENON_LIB	:=	$(DEVKITXENON)/usr/lib
 
-MACHDEP =  -DXENON -m32 -maltivec -fno-pic -mpowerpc64 -mhard-float -L$(DEVKITXENON)/xenon/lib/32
+MACHDEP =  -DXENON -D_POSIX_TIMERS=200112L -D_POSIX_MONOTONIC_CLOCK=200112L -m32 -maltivec -fno-pic -mpowerpc64 -mhard-float -L$(DEVKITXENON)/xenon/lib/32

@@ -441,7 +441,7 @@ $(function() {
 <div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    }</div>
 <div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    <span class="keywordflow">if</span> (error) {</div>
 <div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        <span class="comment">//dump_qh(ehci-&gt;asyncqh);</span></div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        qtd-&gt;<a class="code hl_variable" href="structehci__qtd.html#a00ead06489fb6fcbab5dc40633383ebd">urb</a>-&gt;<a class="code hl_variable" href="structehci__urb.html#ac30cef6bb5363492523104a564fd7180">actual_length</a> = error;</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        qh-&gt;<a class="code hl_variable" href="structehci__qh.html#a35b7e29d3d8de2c116980727d460b63f">qtd_head</a>-&gt;<a class="code hl_variable" href="structehci__qtd.html#a00ead06489fb6fcbab5dc40633383ebd">urb</a>-&gt;<a class="code hl_variable" href="structehci__urb.html#ac30cef6bb5363492523104a564fd7180">actual_length</a> = error;</div>
 <div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    }</div>
 <div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>    <a class="code hl_variable" href="ehci_8h.html#ae052202f64057a3f2138f7c2c3d49988">ehci</a>-&gt;<a class="code hl_variable" href="structehci__hcd.html#ae5b8286f32f9a28884c7294ff04d882f">qtd_used</a> = 0;</div>
 <div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>}</div>

@@ -362,7 +362,7 @@ static void qh_end_transfer(struct ehci_hcd * ehci) {
 	}
 	if (error) {
 		//dump_qh(ehci->asyncqh);
-		qtd->urb->actual_length = error;
+		qh->qtd_head->urb->actual_length = error;
 	}
 	ehci->qtd_used = 0;
 }

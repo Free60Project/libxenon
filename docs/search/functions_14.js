@@ -74,7 +74,7 @@ var searchData=
   ['usb_5fwriteintrmsg_71',['USB_WriteIntrMsg',['../usb_8h.html#a6d53de1c12dad22f54f3d1737137a3a2',1,'usb.h']]],
   ['usbctrl_5fpoll_72',['usbctrl_poll',['../usbctrl_8c.html#a2d43cd0f8d3a8e49d7fecfc3d542e2d1',1,'usbctrl.c']]],
   ['usbctrl_5fset_5fleds_73',['usbctrl_set_leds',['../usbctrl_8c.html#a4ac403b637bcf2f166677996d84981b7',1,'usbctrl.c']]],
-  ['usbctrl_5fset_5frol_74',['usbctrl_set_rol',['../usbctrl_8c.html#a215378a28c47089ede1b320915dab347',1,'usbctrl.c']]],
+  ['usbctrl_5fset_5frol_74',['usbctrl_set_rol',['../usbctrl_8c.html#a29707015f0c10877286d6dffcc916696',1,'usbctrl.c']]],
   ['usbctrl_5fset_5frumble_75',['usbctrl_set_rumble',['../input_8c.html#a9770f9279aab1d8e6639046deaaa52d1',1,'usbctrl_set_rumble(int port, uint8_t l, uint8_t r):&#160;usbctrl.c'],['../usbctrl_8c.html#a9770f9279aab1d8e6639046deaaa52d1',1,'usbctrl_set_rumble(int port, uint8_t l, uint8_t r):&#160;usbctrl.c']]],
   ['usbeth_5fregister_76',['usbeth_register',['../usbeth_8c.html#a9c44d576d37bc52343055a6c874386c2',1,'usbeth_register(usbeth_disp_t *disp, void *softc):&#160;usbeth.c'],['../usbeth_8h.html#a9c44d576d37bc52343055a6c874386c2',1,'usbeth_register(usbeth_disp_t *disp, void *softc):&#160;usbeth.c']]],
   ['usbeth_5funregister_77',['usbeth_unregister',['../usbeth_8c.html#af89956c5833436f48b94403e810a0cc5',1,'usbeth_unregister(void *softc):&#160;usbeth.c'],['../usbeth_8h.html#af89956c5833436f48b94403e810a0cc5',1,'usbeth_unregister(void *softc):&#160;usbeth.c']]],

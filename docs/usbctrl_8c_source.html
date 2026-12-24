@@ -193,7 +193,7 @@ $(function() {
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordflow">return</span> 0;</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>}</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="usbctrl_8c.html#a215378a28c47089ede1b320915dab347">  117</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="usbctrl_8c.html#a215378a28c47089ede1b320915dab347">usbctrl_set_rol</a>(uint controllerMask)</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="usbctrl_8c.html#a29707015f0c10877286d6dffcc916696">  117</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="usbctrl_8c.html#a29707015f0c10877286d6dffcc916696">usbctrl_set_rol</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> controllerMask)</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>{</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordflow">if</span>(!<a class="code hl_variable" href="usbctrl_8c.html#ad34c4a9d44cc24af664c8b1a52c9b935">RFdev</a>)</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keywordflow">return</span> -1;</div>
@@ -412,7 +412,7 @@ $(function() {
 <div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>            controller_mask |= 1&lt;&lt;i;</div>
 <div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>            </div>
 <div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>            <a class="code hl_function" href="usbctrl_8c.html#a4ac403b637bcf2f166677996d84981b7">usbctrl_set_leds</a>(uhid, 0);</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>            <a class="code hl_function" href="usbctrl_8c.html#a215378a28c47089ede1b320915dab347">usbctrl_set_rol</a>(controller_mask);</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>            <a class="code hl_function" href="usbctrl_8c.html#a29707015f0c10877286d6dffcc916696">usbctrl_set_rol</a>(controller_mask);</div>
 <div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>            </div>
 <div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>        }</div>
 <div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span> </div>
@@ -423,7 +423,7 @@ $(function() {
 <div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>            setcontroller(<a class="code hl_define" href="def_8h.html#a070d2ce7b6bb7e5c05602aa8c308d0c4">NULL</a>, uhid-&gt;<a class="code hl_variable" href="structusbctrl__softc__s.html#a45a427a5a00a9b8063d82a926b50a0f6">index</a>);</div>
 <div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>            controller_mask &amp;= ~(1&lt;&lt;uhid-&gt;<a class="code hl_variable" href="structusbctrl__softc__s.html#a45a427a5a00a9b8063d82a926b50a0f6">index</a>);</div>
 <div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span> </div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>            <a class="code hl_function" href="usbctrl_8c.html#a215378a28c47089ede1b320915dab347">usbctrl_set_rol</a>(controller_mask);</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>            <a class="code hl_function" href="usbctrl_8c.html#a29707015f0c10877286d6dffcc916696">usbctrl_set_rol</a>(controller_mask);</div>
 <div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span> </div>
 <div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>            uhid-&gt;<a class="code hl_variable" href="structusbctrl__softc__s.html#a45a427a5a00a9b8063d82a926b50a0f6">index</a> = -1;</div>
 <div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>            <span class="keywordflow">goto</span> ignore;</div>
@@ -627,7 +627,7 @@ $(function() {
 <div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span>        }</div>
 <div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span> </div>
 <div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>        <span class="comment">//Make sure we set the lights for any previously detected wired controllers</span></div>
-<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>        <a class="code hl_function" href="usbctrl_8c.html#a215378a28c47089ede1b320915dab347">usbctrl_set_rol</a>(controller_mask);</div>
+<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>        <a class="code hl_function" href="usbctrl_8c.html#a29707015f0c10877286d6dffcc916696">usbctrl_set_rol</a>(controller_mask);</div>
 <div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span> </div>
 <div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>    }</div>
 <div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>    <span class="keywordflow">else</span></div>
@@ -665,7 +665,7 @@ $(function() {
 <div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>    setcontroller(softc, i);</div>
 <div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>    controller_mask |= 1&lt;&lt;i;</div>
 <div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span> </div>
-<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>    <a class="code hl_function" href="usbctrl_8c.html#a215378a28c47089ede1b320915dab347">usbctrl_set_rol</a>(controller_mask);</div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>    <a class="code hl_function" href="usbctrl_8c.html#a29707015f0c10877286d6dffcc916696">usbctrl_set_rol</a>(controller_mask);</div>
 <div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span> </div>
 <div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>    <span class="comment">/*</span></div>
 <div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span><span class="comment">     * Allocate a DMA buffer</span></div>
@@ -732,7 +732,7 @@ $(function() {
 <div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>    setcontroller(<a class="code hl_define" href="def_8h.html#a070d2ce7b6bb7e5c05602aa8c308d0c4">NULL</a>, uhid-&gt;<a class="code hl_variable" href="structusbctrl__softc__s.html#a45a427a5a00a9b8063d82a926b50a0f6">index</a>);</div>
 <div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>    controller_mask &amp;= ~(1&lt;&lt;uhid-&gt;<a class="code hl_variable" href="structusbctrl__softc__s.html#a45a427a5a00a9b8063d82a926b50a0f6">index</a>);</div>
 <div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span> </div>
-<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>    <a class="code hl_function" href="usbctrl_8c.html#a215378a28c47089ede1b320915dab347">usbctrl_set_rol</a>(controller_mask);</div>
+<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>    <a class="code hl_function" href="usbctrl_8c.html#a29707015f0c10877286d6dffcc916696">usbctrl_set_rol</a>(controller_mask);</div>
 <div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span> </div>
 <div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>    <span class="keywordflow">return</span> 0;</div>
 <div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span> </div>
@@ -790,7 +790,7 @@ $(function() {
 <div class="ttc" id="ausbchap9_8h_html_a057dae95234460f3ed369f782fa4b5cc"><div class="ttname"><a href="usbchap9_8h.html#a057dae95234460f3ed369f782fa4b5cc">GETUSBFIELD</a></div><div class="ttdeci">#define GETUSBFIELD(s, f)</div><div class="ttdef"><b>Definition:</b> <a href="usbchap9_8h_source.html#l00347">usbchap9.h:347</a></div></div>
 <div class="ttc" id="ausbchap9_8h_html_a4e8d6d81a224f8b511edc92b6cb4e085"><div class="ttname"><a href="usbchap9_8h.html#a4e8d6d81a224f8b511edc92b6cb4e085">USB_ENDPOINT_DESCRIPTOR_TYPE</a></div><div class="ttdeci">#define USB_ENDPOINT_DESCRIPTOR_TYPE</div><div class="ttdef"><b>Definition:</b> <a href="usbchap9_8h_source.html#l00066">usbchap9.h:66</a></div></div>
 <div class="ttc" id="ausbchap9_8h_html_ad1699884fa580bba35246a566264c978"><div class="ttname"><a href="usbchap9_8h.html#ad1699884fa580bba35246a566264c978">USB_INTERFACE_DESCRIPTOR_TYPE</a></div><div class="ttdeci">#define USB_INTERFACE_DESCRIPTOR_TYPE</div><div class="ttdef"><b>Definition:</b> <a href="usbchap9_8h_source.html#l00065">usbchap9.h:65</a></div></div>
-<div class="ttc" id="ausbctrl_8c_html_a215378a28c47089ede1b320915dab347"><div class="ttname"><a href="usbctrl_8c.html#a215378a28c47089ede1b320915dab347">usbctrl_set_rol</a></div><div class="ttdeci">int usbctrl_set_rol(uint controllerMask)</div><div class="ttdef"><b>Definition:</b> <a href="usbctrl_8c_source.html#l00117">usbctrl.c:117</a></div></div>
+<div class="ttc" id="ausbctrl_8c_html_a29707015f0c10877286d6dffcc916696"><div class="ttname"><a href="usbctrl_8c.html#a29707015f0c10877286d6dffcc916696">usbctrl_set_rol</a></div><div class="ttdeci">int usbctrl_set_rol(unsigned int controllerMask)</div><div class="ttdef"><b>Definition:</b> <a href="usbctrl_8c_source.html#l00117">usbctrl.c:117</a></div></div>
 <div class="ttc" id="ausbctrl_8c_html_a2d43cd0f8d3a8e49d7fecfc3d542e2d1"><div class="ttname"><a href="usbctrl_8c.html#a2d43cd0f8d3a8e49d7fecfc3d542e2d1">usbctrl_poll</a></div><div class="ttdeci">int usbctrl_poll(usbctrl_softc_t *softc)</div><div class="ttdef"><b>Definition:</b> <a href="usbctrl_8c_source.html#l00181">usbctrl.c:181</a></div></div>
 <div class="ttc" id="ausbctrl_8c_html_a364ede179c8c129061583e5897ed2dad"><div class="ttname"><a href="usbctrl_8c.html#a364ede179c8c129061583e5897ed2dad">usbctrl_softc_t</a></div><div class="ttdeci">struct usbctrl_softc_s usbctrl_softc_t</div></div>
 <div class="ttc" id="ausbctrl_8c_html_a4ac403b637bcf2f166677996d84981b7"><div class="ttname"><a href="usbctrl_8c.html#a4ac403b637bcf2f166677996d84981b7">usbctrl_set_leds</a></div><div class="ttdeci">int usbctrl_set_leds(usbctrl_softc_t *softc, uint8_t clear)</div><div class="ttdef"><b>Definition:</b> <a href="usbctrl_8c_source.html#l00124">usbctrl.c:124</a></div></div>

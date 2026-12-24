@@ -427,7 +427,7 @@ var searchData=
   ['usbctrl_5fdriver_424',['usbctrl_driver',['../usbctrl_8c.html#abf42489b783a613ff3c9783b4843638f',1,'usbctrl_driver():&#160;usbctrl.c'],['../usbdevs_8c.html#abf42489b783a613ff3c9783b4843638f',1,'usbctrl_driver():&#160;usbctrl.c']]],
   ['usbctrl_5fpoll_425',['usbctrl_poll',['../usbctrl_8c.html#a2d43cd0f8d3a8e49d7fecfc3d542e2d1',1,'usbctrl.c']]],
   ['usbctrl_5fset_5fleds_426',['usbctrl_set_leds',['../usbctrl_8c.html#a4ac403b637bcf2f166677996d84981b7',1,'usbctrl.c']]],
-  ['usbctrl_5fset_5frol_427',['usbctrl_set_rol',['../usbctrl_8c.html#a215378a28c47089ede1b320915dab347',1,'usbctrl.c']]],
+  ['usbctrl_5fset_5frol_427',['usbctrl_set_rol',['../usbctrl_8c.html#a29707015f0c10877286d6dffcc916696',1,'usbctrl.c']]],
   ['usbctrl_5fset_5frumble_428',['usbctrl_set_rumble',['../usbctrl_8c.html#a9770f9279aab1d8e6639046deaaa52d1',1,'usbctrl_set_rumble(int port, uint8_t l, uint8_t r):&#160;usbctrl.c'],['../input_8c.html#a9770f9279aab1d8e6639046deaaa52d1',1,'usbctrl_set_rumble(int port, uint8_t l, uint8_t r):&#160;usbctrl.c']]],
   ['usbctrl_5fsoftc_5fs_429',['usbctrl_softc_s',['../structusbctrl__softc__s.html',1,'']]],
   ['usbctrl_5fsoftc_5ft_430',['usbctrl_softc_t',['../usbctrl_8c.html#a364ede179c8c129061583e5897ed2dad',1,'usbctrl.c']]],

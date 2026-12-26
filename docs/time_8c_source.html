@@ -79,33 +79,131 @@ $(function() {
 <div class="contents">
 <a href="time_8c.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &lt;<a class="code" href="timebase_8h.html">ppc/timebase.h</a>&gt;</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">static</span> <span class="keywordtype">void</span> tdelay(<a class="code hl_typedef" href="libfdt__env_8h.html#a8f005b1afca8f656be4db58a78990b03">uint64_t</a> i)</div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>{</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    <a class="code hl_typedef" href="libfdt__env_8h.html#a8f005b1afca8f656be4db58a78990b03">uint64_t</a> t = mftb();</div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    t += i;</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    <span class="keywordflow">while</span> (mftb() &lt; t) <span class="keyword">asm</span> <span class="keyword">volatile</span>(<span class="stringliteral">&quot;or 31,31,31&quot;</span>);</div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <span class="keyword">asm</span> <span class="keyword">volatile</span>(<span class="stringliteral">&quot;or 2,2,2&quot;</span>);</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>}</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="time_8c.html#aad71e0928a114838a47715a20e592543">   12</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="time_8c.html#aad71e0928a114838a47715a20e592543">udelay</a>(<span class="keywordtype">int</span> u)</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>{</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    tdelay(((<span class="keywordtype">long</span> <span class="keywordtype">long</span>)<a class="code hl_define" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a>) * u / 1000000);</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>}</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="time_8c.html#a2b6e40e0262eb9da6191564bd733389a">   17</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="time_8c.html#a2b6e40e0262eb9da6191564bd733389a">mdelay</a>(<span class="keywordtype">int</span> u)</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    tdelay(((<span class="keywordtype">long</span> <span class="keywordtype">long</span>)<a class="code hl_define" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a>) * u / 1000);</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>}</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="time_8c.html#aa47a89344c2cc034a7bf33bdff821f75">   22</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="time_8c.html#aa47a89344c2cc034a7bf33bdff821f75">delay</a>(<span class="keywordtype">int</span> u)</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    tdelay(((<span class="keywordtype">long</span> <span class="keywordtype">long</span>)<a class="code hl_define" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a>) * u);</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>}</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;<a class="code" href="time_8h.html">time.h</a>&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;sys/time.h&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;errno.h&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="time_8c.html#a4adfa3d60064f781cf2f5a271d6c8c40">    7</a></span><span class="preprocessor">#define NSEC_IN_SEC 1000000000LL</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="time_8c.html#ad46a706b19b6cdcd3b65722661653147">    8</a></span><span class="preprocessor">#define NSEC_IN_MSEC 1000000</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="time_8c.html#a940f0c6c13eac60267e473dd36c292a2">    9</a></span><span class="preprocessor">#define NSEC_IN_USEC 1000</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">// realtime clock comes from SMC which has a millisecond resolution</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="time_8c.html#afe5010dbea094f975bda7dc1133d81d8">   12</a></span><span class="preprocessor">#define RES_REALTIME NSEC_IN_MSEC</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">// Resolution of one timebase tick, in ns.</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">// 1 tick = 1e9 / PPC_TIMEBASE_FREQ ~= 20.05 ns, rounded UP (ceiling division).</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">// clock_gettime truncates to whole ns, so consecutive readings can differ by</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">// 21 ns: reporting 20 would claim more precision than the clock delivers.</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="time_8c.html#ad66c84f2eaeee0fca4eb76af2273ec80">   18</a></span><span class="preprocessor">#define RES_MONOTONIC ((NSEC_IN_SEC + PPC_TIMEBASE_FREQ - 1) / PPC_TIMEBASE_FREQ)</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">static</span> <span class="keywordtype">void</span> tdelay(<a class="code hl_typedef" href="libfdt__env_8h.html#a8f005b1afca8f656be4db58a78990b03">uint64_t</a> i)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <a class="code hl_typedef" href="libfdt__env_8h.html#a8f005b1afca8f656be4db58a78990b03">uint64_t</a> t = mftb();</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    t += i;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordflow">while</span> (mftb() &lt; t) <span class="keyword">asm</span> <span class="keyword">volatile</span>(<span class="stringliteral">&quot;or 31,31,31&quot;</span>);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">asm</span> <span class="keyword">volatile</span>(<span class="stringliteral">&quot;or 2,2,2&quot;</span>);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="time_8c.html#aad71e0928a114838a47715a20e592543">   28</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="time_8c.html#aad71e0928a114838a47715a20e592543">udelay</a>(<span class="keywordtype">int</span> u)</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>{</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    tdelay(((<span class="keywordtype">long</span> <span class="keywordtype">long</span>)<a class="code hl_define" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a>) * u / 1000000);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="time_8c.html#a2b6e40e0262eb9da6191564bd733389a">   33</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="time_8c.html#a2b6e40e0262eb9da6191564bd733389a">mdelay</a>(<span class="keywordtype">int</span> u)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>{</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    tdelay(((<span class="keywordtype">long</span> <span class="keywordtype">long</span>)<a class="code hl_define" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a>) * u / 1000);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="time_8c.html#aa47a89344c2cc034a7bf33bdff821f75">   38</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="time_8c.html#aa47a89344c2cc034a7bf33bdff821f75">delay</a>(<span class="keywordtype">int</span> u)</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>{</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    tdelay(((<span class="keywordtype">long</span> <span class="keywordtype">long</span>)<a class="code hl_define" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a>) * u);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>}</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment">// helper function to retrieve the monotonic time</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">static</span> <span class="keywordtype">void</span> gettimemonotonic(<span class="keyword">struct</span> timespec *tp)</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>{</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_typedef" href="libfdt__env_8h.html#a8f005b1afca8f656be4db58a78990b03">uint64_t</a> t = mftb(); <span class="comment">// get ticks</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    tp-&gt;tv_sec = t / <a class="code hl_define" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    tp-&gt;tv_nsec = (t % <a class="code hl_define" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a>) * <a class="code hl_define" href="time_8c.html#a4adfa3d60064f781cf2f5a271d6c8c40">NSEC_IN_SEC</a> / <a class="code hl_define" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="time_8c.html#a10b73e75d375e5c244e32ea46be775bf">   51</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="time_8c.html#a10b73e75d375e5c244e32ea46be775bf">clock_gettime</a>(clockid_t clock_id, <span class="keyword">struct</span> timespec *tp)</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>{</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="comment">// currently only CLOCK_REALTIME (POSIX required) and CLOCK_MONOTONIC are implemented</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">switch</span> (clock_id)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keywordflow">case</span> CLOCK_REALTIME:</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            <span class="keyword">struct </span>timeval tv = {0};</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            <span class="keywordflow">if</span> (<a class="code hl_function" href="newlib_8c.html#a77a876edb0b19bdb02035a8bab4919ed">gettimeofday</a>(&amp;tv, <a class="code hl_define" href="def_8h.html#a070d2ce7b6bb7e5c05602aa8c308d0c4">NULL</a>) == -1)</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            tp-&gt;tv_sec = tv.tv_sec;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            tp-&gt;tv_nsec = tv.tv_usec * <a class="code hl_define" href="time_8c.html#a940f0c6c13eac60267e473dd36c292a2">NSEC_IN_USEC</a>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">case</span> CLOCK_MONOTONIC:</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            gettimemonotonic(tp);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        }</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            errno = EINVAL;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>}</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="time_8c.html#a463c567de23a4f064b415a959fe2a96b">   82</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="time_8c.html#a463c567de23a4f064b415a959fe2a96b">clock_getres</a>(clockid_t clock_id, <span class="keyword">struct</span> timespec *res)</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>{</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordtype">long</span> resolution;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">switch</span> (clock_id)</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">case</span> CLOCK_REALTIME:</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            resolution = <a class="code hl_define" href="time_8c.html#afe5010dbea094f975bda7dc1133d81d8">RES_REALTIME</a>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        }</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">case</span> CLOCK_MONOTONIC:</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            resolution = <a class="code hl_define" href="time_8c.html#ad66c84f2eaeee0fca4eb76af2273ec80">RES_MONOTONIC</a>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            errno = EINVAL;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    }</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="comment">// following POSIX do nothing but validate the clockid if res is NULL</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordflow">if</span> (!res)</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    {</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="comment">// if valid, resolution is always sub-second</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    res-&gt;tv_sec = 0;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    res-&gt;tv_nsec = resolution;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>}</div>
+<div class="ttc" id="adef_8h_html_a070d2ce7b6bb7e5c05602aa8c308d0c4"><div class="ttname"><a href="def_8h.html#a070d2ce7b6bb7e5c05602aa8c308d0c4">NULL</a></div><div class="ttdeci">#define NULL</div><div class="ttdef"><b>Definition:</b> <a href="def_8h_source.html#l00047">def.h:47</a></div></div>
 <div class="ttc" id="alibfdt__env_8h_html_a8f005b1afca8f656be4db58a78990b03"><div class="ttname"><a href="libfdt__env_8h.html#a8f005b1afca8f656be4db58a78990b03">uint64_t</a></div><div class="ttdeci">u64 uint64_t</div><div class="ttdef"><b>Definition:</b> <a href="libfdt__env_8h_source.html#l00012">libfdt_env.h:12</a></div></div>
-<div class="ttc" id="atime_8c_html_a2b6e40e0262eb9da6191564bd733389a"><div class="ttname"><a href="time_8c.html#a2b6e40e0262eb9da6191564bd733389a">mdelay</a></div><div class="ttdeci">void mdelay(int u)</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00017">time.c:17</a></div></div>
-<div class="ttc" id="atime_8c_html_aa47a89344c2cc034a7bf33bdff821f75"><div class="ttname"><a href="time_8c.html#aa47a89344c2cc034a7bf33bdff821f75">delay</a></div><div class="ttdeci">void delay(int u)</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00022">time.c:22</a></div></div>
-<div class="ttc" id="atime_8c_html_aad71e0928a114838a47715a20e592543"><div class="ttname"><a href="time_8c.html#aad71e0928a114838a47715a20e592543">udelay</a></div><div class="ttdeci">void udelay(int u)</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00012">time.c:12</a></div></div>
+<div class="ttc" id="anewlib_8c_html_a77a876edb0b19bdb02035a8bab4919ed"><div class="ttname"><a href="newlib_8c.html#a77a876edb0b19bdb02035a8bab4919ed">gettimeofday</a></div><div class="ttdeci">int gettimeofday(struct timeval *ptimeval, void *ptimezone)</div><div class="ttdef"><b>Definition:</b> <a href="newlib_8c_source.html#l00248">newlib.c:248</a></div></div>
+<div class="ttc" id="atime_8c_html_a10b73e75d375e5c244e32ea46be775bf"><div class="ttname"><a href="time_8c.html#a10b73e75d375e5c244e32ea46be775bf">clock_gettime</a></div><div class="ttdeci">int clock_gettime(clockid_t clock_id, struct timespec *tp)</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00051">time.c:51</a></div></div>
+<div class="ttc" id="atime_8c_html_a2b6e40e0262eb9da6191564bd733389a"><div class="ttname"><a href="time_8c.html#a2b6e40e0262eb9da6191564bd733389a">mdelay</a></div><div class="ttdeci">void mdelay(int u)</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00033">time.c:33</a></div></div>
+<div class="ttc" id="atime_8c_html_a463c567de23a4f064b415a959fe2a96b"><div class="ttname"><a href="time_8c.html#a463c567de23a4f064b415a959fe2a96b">clock_getres</a></div><div class="ttdeci">int clock_getres(clockid_t clock_id, struct timespec *res)</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00082">time.c:82</a></div></div>
+<div class="ttc" id="atime_8c_html_a4adfa3d60064f781cf2f5a271d6c8c40"><div class="ttname"><a href="time_8c.html#a4adfa3d60064f781cf2f5a271d6c8c40">NSEC_IN_SEC</a></div><div class="ttdeci">#define NSEC_IN_SEC</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00007">time.c:7</a></div></div>
+<div class="ttc" id="atime_8c_html_a940f0c6c13eac60267e473dd36c292a2"><div class="ttname"><a href="time_8c.html#a940f0c6c13eac60267e473dd36c292a2">NSEC_IN_USEC</a></div><div class="ttdeci">#define NSEC_IN_USEC</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00009">time.c:9</a></div></div>
+<div class="ttc" id="atime_8c_html_aa47a89344c2cc034a7bf33bdff821f75"><div class="ttname"><a href="time_8c.html#aa47a89344c2cc034a7bf33bdff821f75">delay</a></div><div class="ttdeci">void delay(int u)</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00038">time.c:38</a></div></div>
+<div class="ttc" id="atime_8c_html_aad71e0928a114838a47715a20e592543"><div class="ttname"><a href="time_8c.html#aad71e0928a114838a47715a20e592543">udelay</a></div><div class="ttdeci">void udelay(int u)</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00028">time.c:28</a></div></div>
+<div class="ttc" id="atime_8c_html_ad66c84f2eaeee0fca4eb76af2273ec80"><div class="ttname"><a href="time_8c.html#ad66c84f2eaeee0fca4eb76af2273ec80">RES_MONOTONIC</a></div><div class="ttdeci">#define RES_MONOTONIC</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00018">time.c:18</a></div></div>
+<div class="ttc" id="atime_8c_html_afe5010dbea094f975bda7dc1133d81d8"><div class="ttname"><a href="time_8c.html#afe5010dbea094f975bda7dc1133d81d8">RES_REALTIME</a></div><div class="ttdeci">#define RES_REALTIME</div><div class="ttdef"><b>Definition:</b> <a href="time_8c_source.html#l00012">time.c:12</a></div></div>
+<div class="ttc" id="atime_8h_html"><div class="ttname"><a href="time_8h.html">time.h</a></div></div>
 <div class="ttc" id="atimebase_8h_html"><div class="ttname"><a href="timebase_8h.html">timebase.h</a></div></div>
 <div class="ttc" id="atimebase_8h_html_a6d38142e855bff114d5e1bcece95ddc4"><div class="ttname"><a href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a></div><div class="ttdeci">#define PPC_TIMEBASE_FREQ</div><div class="ttdef"><b>Definition:</b> <a href="timebase_8h_source.html#l00006">timebase.h:6</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

@@ -75,25 +75,45 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">time.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="timebase_8h_source.html">ppc/timebase.h</a>&gt;</code><br />
 <code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="time_8h_source.html">time.h</a>&gt;</code><br />
+<code>#include &lt;sys/time.h&gt;</code><br />
+<code>#include &lt;errno.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for time.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="time_8c__incl.png" border="0" usemap="#alibxenon_2drivers_2time_2time_8c" alt=""/></div>
 <map name="alibxenon_2drivers_2time_2time_8c" id="alibxenon_2drivers_2time_2time_8c">
-<area shape="rect" title=" " alt="" coords="37,5,178,45"/>
+<area shape="rect" title=" " alt="" coords="150,5,291,45"/>
 <area shape="rect" href="timebase_8h.html" title=" " alt="" coords="5,93,116,119"/>
 <area shape="rect" title=" " alt="" coords="75,167,139,192"/>
+<area shape="rect" href="time_8h.html" title=" " alt="" coords="192,93,249,119"/>
+<area shape="rect" title=" " alt="" coords="273,93,355,119"/>
+<area shape="rect" title=" " alt="" coords="379,93,441,119"/>
 </map>
 </div>
 </div>
 <p><a href="time_8c_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a4adfa3d60064f781cf2f5a271d6c8c40"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="time_8c.html#a4adfa3d60064f781cf2f5a271d6c8c40">NSEC_IN_SEC</a>&#160;&#160;&#160;1000000000LL</td></tr>
+<tr class="separator:a4adfa3d60064f781cf2f5a271d6c8c40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad46a706b19b6cdcd3b65722661653147"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="time_8c.html#ad46a706b19b6cdcd3b65722661653147">NSEC_IN_MSEC</a>&#160;&#160;&#160;1000000</td></tr>
+<tr class="separator:ad46a706b19b6cdcd3b65722661653147"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a940f0c6c13eac60267e473dd36c292a2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="time_8c.html#a940f0c6c13eac60267e473dd36c292a2">NSEC_IN_USEC</a>&#160;&#160;&#160;1000</td></tr>
+<tr class="separator:a940f0c6c13eac60267e473dd36c292a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe5010dbea094f975bda7dc1133d81d8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="time_8c.html#afe5010dbea094f975bda7dc1133d81d8">RES_REALTIME</a>&#160;&#160;&#160;<a class="el" href="time_8c.html#ad46a706b19b6cdcd3b65722661653147">NSEC_IN_MSEC</a></td></tr>
+<tr class="separator:afe5010dbea094f975bda7dc1133d81d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad66c84f2eaeee0fca4eb76af2273ec80"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="time_8c.html#ad66c84f2eaeee0fca4eb76af2273ec80">RES_MONOTONIC</a>&#160;&#160;&#160;((<a class="el" href="time_8c.html#a4adfa3d60064f781cf2f5a271d6c8c40">NSEC_IN_SEC</a> + <a class="el" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a> - 1) / <a class="el" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a>)</td></tr>
+<tr class="separator:ad66c84f2eaeee0fca4eb76af2273ec80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:aad71e0928a114838a47715a20e592543"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="time_8c.html#aad71e0928a114838a47715a20e592543">udelay</a> (int u)</td></tr>
@@ -102,8 +122,153 @@ Functions</h2></td></tr>
 <tr class="separator:a2b6e40e0262eb9da6191564bd733389a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa47a89344c2cc034a7bf33bdff821f75"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="time_8c.html#aa47a89344c2cc034a7bf33bdff821f75">delay</a> (int u)</td></tr>
 <tr class="separator:aa47a89344c2cc034a7bf33bdff821f75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10b73e75d375e5c244e32ea46be775bf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="time_8c.html#a10b73e75d375e5c244e32ea46be775bf">clock_gettime</a> (clockid_t clock_id, struct timespec *tp)</td></tr>
+<tr class="separator:a10b73e75d375e5c244e32ea46be775bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a463c567de23a4f064b415a959fe2a96b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="time_8c.html#a463c567de23a4f064b415a959fe2a96b">clock_getres</a> (clockid_t clock_id, struct timespec *res)</td></tr>
+<tr class="separator:a463c567de23a4f064b415a959fe2a96b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="ad46a706b19b6cdcd3b65722661653147" name="ad46a706b19b6cdcd3b65722661653147"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad46a706b19b6cdcd3b65722661653147">&#9670;&#160;</a></span>NSEC_IN_MSEC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NSEC_IN_MSEC&#160;&#160;&#160;1000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00008">8</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
+
+</div>
+</div>
+<a id="a4adfa3d60064f781cf2f5a271d6c8c40" name="a4adfa3d60064f781cf2f5a271d6c8c40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4adfa3d60064f781cf2f5a271d6c8c40">&#9670;&#160;</a></span>NSEC_IN_SEC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NSEC_IN_SEC&#160;&#160;&#160;1000000000LL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00007">7</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
+
+</div>
+</div>
+<a id="a940f0c6c13eac60267e473dd36c292a2" name="a940f0c6c13eac60267e473dd36c292a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a940f0c6c13eac60267e473dd36c292a2">&#9670;&#160;</a></span>NSEC_IN_USEC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NSEC_IN_USEC&#160;&#160;&#160;1000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00009">9</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
+
+</div>
+</div>
+<a id="ad66c84f2eaeee0fca4eb76af2273ec80" name="ad66c84f2eaeee0fca4eb76af2273ec80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad66c84f2eaeee0fca4eb76af2273ec80">&#9670;&#160;</a></span>RES_MONOTONIC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RES_MONOTONIC&#160;&#160;&#160;((<a class="el" href="time_8c.html#a4adfa3d60064f781cf2f5a271d6c8c40">NSEC_IN_SEC</a> + <a class="el" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a> - 1) / <a class="el" href="timebase_8h.html#a6d38142e855bff114d5e1bcece95ddc4">PPC_TIMEBASE_FREQ</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00018">18</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
+
+</div>
+</div>
+<a id="afe5010dbea094f975bda7dc1133d81d8" name="afe5010dbea094f975bda7dc1133d81d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe5010dbea094f975bda7dc1133d81d8">&#9670;&#160;</a></span>RES_REALTIME</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RES_REALTIME&#160;&#160;&#160;<a class="el" href="time_8c.html#ad46a706b19b6cdcd3b65722661653147">NSEC_IN_MSEC</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00012">12</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="a463c567de23a4f064b415a959fe2a96b" name="a463c567de23a4f064b415a959fe2a96b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a463c567de23a4f064b415a959fe2a96b">&#9670;&#160;</a></span>clock_getres()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int clock_getres </td>
+          <td>(</td>
+          <td class="paramtype">clockid_t&#160;</td>
+          <td class="paramname"><em>clock_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct timespec *&#160;</td>
+          <td class="paramname"><em>res</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00082">82</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
+
+</div>
+</div>
+<a id="a10b73e75d375e5c244e32ea46be775bf" name="a10b73e75d375e5c244e32ea46be775bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10b73e75d375e5c244e32ea46be775bf">&#9670;&#160;</a></span>clock_gettime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int clock_gettime </td>
+          <td>(</td>
+          <td class="paramtype">clockid_t&#160;</td>
+          <td class="paramname"><em>clock_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct timespec *&#160;</td>
+          <td class="paramname"><em>tp</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00051">51</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
+
+</div>
+</div>
 <a id="aa47a89344c2cc034a7bf33bdff821f75" name="aa47a89344c2cc034a7bf33bdff821f75"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa47a89344c2cc034a7bf33bdff821f75">&#9670;&#160;</a></span>delay()</h2>
 
@@ -120,7 +285,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00022">22</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00038">38</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
 
 </div>
 </div>
@@ -140,7 +305,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00017">17</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00033">33</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
 
 </div>
 </div>
@@ -160,7 +325,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00012">12</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="time_8c_source.html#l00028">28</a> of file <a class="el" href="time_8c_source.html">time.c</a>.</p>
 
 </div>
 </div>

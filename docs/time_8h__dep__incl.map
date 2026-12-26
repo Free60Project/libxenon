@@ -1,5 +1,5 @@
 <map id="libxenon/drivers/time/time.h" name="libxenon/drivers/time/time.h">
-<area shape="rect" id="node1" title=" " alt="" coords="1540,5,1681,45"/>
+<area shape="rect" id="node1" title=" " alt="" coords="1625,5,1767,45"/>
 <area shape="rect" id="node2" href="$telnet__console_8c.html" title=" " alt="" coords="134,93,295,133"/>
 <area shape="rect" id="node3" href="$ata_8c.html" title=" " alt="" coords="319,93,470,133"/>
 <area shape="rect" id="node4" href="$elf_8c.html" title=" " alt="" coords="5,181,136,221"/>
@@ -7,18 +7,19 @@
 <area shape="rect" id="node6" href="$xenon__syscalls_8c.html" title=" " alt="" coords="709,93,862,133"/>
 <area shape="rect" id="node7" href="$cfe_8h.html" title=" " alt="" coords="886,93,1034,133"/>
 <area shape="rect" id="node20" href="$c__except_8c.html" title=" " alt="" coords="1058,93,1195,133"/>
-<area shape="rect" id="node21" href="$usb__os_8c.html" title=" " alt="" coords="1219,93,1357,133"/>
-<area shape="rect" id="node22" href="$usbdebug_8c.html" title=" " alt="" coords="1381,93,1518,133"/>
-<area shape="rect" id="node23" href="$usbhack_8c.html" title=" " alt="" coords="1542,93,1679,133"/>
-<area shape="rect" id="node24" href="$usbserial_8c.html" title=" " alt="" coords="1703,93,1841,133"/>
-<area shape="rect" id="node25" href="$xb360_8c.html" title=" " alt="" coords="1865,93,2015,133"/>
-<area shape="rect" id="node26" href="$xenon__emmc_8c.html" title=" " alt="" coords="2039,93,2190,133"/>
-<area shape="rect" id="node27" href="$xenon__sfcx_8c.html" title=" " alt="" coords="2214,93,2365,133"/>
-<area shape="rect" id="node28" href="$xenon__power_8c.html" title=" " alt="" coords="2389,93,2539,133"/>
-<area shape="rect" id="node29" href="$edram_8c.html" title=" " alt="" coords="2563,93,2714,133"/>
-<area shape="rect" id="node30" href="$xe_8c.html" title=" " alt="" coords="2738,101,2915,126"/>
-<area shape="rect" id="node31" href="$xenos_8c.html" title=" " alt="" coords="2939,93,3090,133"/>
-<area shape="rect" id="node32" href="$xenos__edid_8c.html" title=" " alt="" coords="3114,93,3265,133"/>
+<area shape="rect" id="node21" href="$time_8c.html" title=" " alt="" coords="1220,93,1361,133"/>
+<area shape="rect" id="node22" href="$usb__os_8c.html" title=" " alt="" coords="1386,93,1523,133"/>
+<area shape="rect" id="node23" href="$usbdebug_8c.html" title=" " alt="" coords="1547,93,1685,133"/>
+<area shape="rect" id="node24" href="$usbhack_8c.html" title=" " alt="" coords="1709,93,1846,133"/>
+<area shape="rect" id="node25" href="$usbserial_8c.html" title=" " alt="" coords="1870,93,2007,133"/>
+<area shape="rect" id="node26" href="$xb360_8c.html" title=" " alt="" coords="2031,93,2182,133"/>
+<area shape="rect" id="node27" href="$xenon__emmc_8c.html" title=" " alt="" coords="2206,93,2357,133"/>
+<area shape="rect" id="node28" href="$xenon__sfcx_8c.html" title=" " alt="" coords="2381,93,2531,133"/>
+<area shape="rect" id="node29" href="$xenon__power_8c.html" title=" " alt="" coords="2555,93,2706,133"/>
+<area shape="rect" id="node30" href="$edram_8c.html" title=" " alt="" coords="2730,93,2881,133"/>
+<area shape="rect" id="node31" href="$xe_8c.html" title=" " alt="" coords="2905,101,3082,126"/>
+<area shape="rect" id="node32" href="$xenos_8c.html" title=" " alt="" coords="3106,93,3257,133"/>
+<area shape="rect" id="node33" href="$xenos__edid_8c.html" title=" " alt="" coords="3281,93,3431,133"/>
 <area shape="rect" id="node8" href="$dev__usb__asix_8c.html" title=" " alt="" coords="161,181,298,221"/>
 <area shape="rect" id="node9" href="$dev__usb__catc_8c.html" title=" " alt="" coords="322,181,459,221"/>
 <area shape="rect" id="node10" href="$dev__usb__klsi_8c.html" title=" " alt="" coords="483,181,621,221"/>

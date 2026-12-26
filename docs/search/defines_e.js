@@ -36,11 +36,14 @@ var searchData=
   ['new_5fu_33',['NEW_U',['../vj_8h.html#ab97c4b2f05f26744d500edd34f947ffe',1,'vj.h']]],
   ['new_5fw_34',['NEW_W',['../vj_8h.html#ac5944c3a8ba4e517235e47493394ce1d',1,'vj.h']]],
   ['no_5fframe_35',['NO_FRAME',['../ehci_8h.html#a9111bf655e2fdb95b59b9b68152da317',1,'ehci.h']]],
-  ['no_5fsys_36',['NO_SYS',['../opt_8h.html#ae00ba99de94a5bf84d832be8976df59b',1,'NO_SYS():&#160;opt.h'],['../lwipopts_8h.html#ae00ba99de94a5bf84d832be8976df59b',1,'NO_SYS():&#160;lwipopts.h']]],
+  ['no_5fsys_36',['NO_SYS',['../lwipopts_8h.html#ae00ba99de94a5bf84d832be8976df59b',1,'NO_SYS():&#160;lwipopts.h'],['../opt_8h.html#ae00ba99de94a5bf84d832be8976df59b',1,'NO_SYS():&#160;opt.h']]],
   ['no_5fsys_5fno_5ftimers_37',['NO_SYS_NO_TIMERS',['../opt_8h.html#a576dfdb593d10f3be17eaf499a439201',1,'NO_SYS_NO_TIMERS():&#160;opt.h'],['../lwipopts_8h.html#a576dfdb593d10f3be17eaf499a439201',1,'NO_SYS_NO_TIMERS():&#160;lwipopts.h']]],
-  ['ntoa_38',['NTOA',['../network_8c.html#ad042f3a91c39cd75ecc0f1282578437a',1,'network.c']]],
-  ['ntohl_39',['ntohl',['../def_8h.html#ac317b3e903719ba02894f1710f7f2439',1,'def.h']]],
-  ['ntohs_40',['ntohs',['../def_8h.html#ada37feda716b4ba89cf9dba34288141d',1,'def.h']]],
-  ['null_41',['NULL',['../def_8h.html#a070d2ce7b6bb7e5c05602aa8c308d0c4',1,'NULL():&#160;def.h'],['../xetypes_8h.html#a070d2ce7b6bb7e5c05602aa8c308d0c4',1,'NULL():&#160;xetypes.h']]],
-  ['num_5fcache_5fblocks_42',['NUM_CACHE_BLOCKS',['../iso9660_8c.html#a02eaefa97ea5cd0451c747d4b4e836d8',1,'iso9660.c']]]
+  ['nsec_5fin_5fmsec_38',['NSEC_IN_MSEC',['../time_8c.html#ad46a706b19b6cdcd3b65722661653147',1,'time.c']]],
+  ['nsec_5fin_5fsec_39',['NSEC_IN_SEC',['../time_8c.html#a4adfa3d60064f781cf2f5a271d6c8c40',1,'time.c']]],
+  ['nsec_5fin_5fusec_40',['NSEC_IN_USEC',['../time_8c.html#a940f0c6c13eac60267e473dd36c292a2',1,'time.c']]],
+  ['ntoa_41',['NTOA',['../network_8c.html#ad042f3a91c39cd75ecc0f1282578437a',1,'network.c']]],
+  ['ntohl_42',['ntohl',['../def_8h.html#ac317b3e903719ba02894f1710f7f2439',1,'def.h']]],
+  ['ntohs_43',['ntohs',['../def_8h.html#ada37feda716b4ba89cf9dba34288141d',1,'def.h']]],
+  ['null_44',['NULL',['../def_8h.html#a070d2ce7b6bb7e5c05602aa8c308d0c4',1,'NULL():&#160;def.h'],['../xetypes_8h.html#a070d2ce7b6bb7e5c05602aa8c308d0c4',1,'NULL():&#160;xetypes.h']]],
+  ['num_5fcache_5fblocks_45',['NUM_CACHE_BLOCKS',['../iso9660_8c.html#a02eaefa97ea5cd0451c747d4b4e836d8',1,'iso9660.c']]]
 ];

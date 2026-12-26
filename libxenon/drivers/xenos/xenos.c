@@ -269,12 +269,14 @@ void xenos_init_phase1(void)
 		xenos_write32(0x0204, 0x947FF386);
 		xenos_write32(0x0208, 0x3FC7C2);
 	}else{
-		int gpu_clock = xenos_read32(0x0210);
+		int gpu_clock_reg = xenos_read32(0x0210);
+		int gpu_clock_speed = (50 * ((gpu_clock_reg & 0xfff)+1) / (((gpu_clock_reg >> 12) & 0x3f)+1));
 		int mem_clock = xenos_read32(0x284);
 		int edram_clock = xenos_read32(0x244);
 		int fsb_clock = xenos_read32(0x248);
-		assert(gpu_clock == 9);
-		printf("GPU Clock at %d MHz\n", 50 * ((gpu_clock & 0xfff)+1) / (((gpu_clock >> 12) & 0x3f)+1));
+		
+		assert(gpu_clock_speed == 500);
+		printf("GPU Clock at %d MHz\n", gpu_clock_speed);
 		printf("MEM Clock at %d MHz\n", 50 * ((mem_clock & 0xfff)+1) / (((mem_clock >> 12) & 0x3f)+1));
 		printf("EDRAM Clock at %d MHz\n", 100 * ((edram_clock & 0xfff)+1) / (((edram_clock >> 12) & 0x3f)+1));
 		printf("FSB Clock at %d MHz\n", 100 * ((fsb_clock & 0xfff)+1) / (((fsb_clock >> 12) & 0x3f)+1));

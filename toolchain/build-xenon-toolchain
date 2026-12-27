@@ -319,7 +319,7 @@ freetype_install()
     export LDFLAGS="$CFLAGS -T$DEVKITXENON/app.lds"
 
     echo -e "Configuring $FREETYPE..."
-    ./configure --prefix=$DEVKITXENON/usr --host=ppc-elf --disable-shared --without-brotli >> $LOGFILE 2>&1 || fail_with_info
+    ./configure --prefix=$DEVKITXENON/usr --host=ppc-elf --disable-shared --without-brotli --without-harfbuzz >> $LOGFILE 2>&1 || fail_with_info
 
     echo -e "Building $FREETYPE..."
     make $PARALLEL CROSS_COMPILE=$TARGET- >> $LOGFILE 2>&1 || fail_with_info
